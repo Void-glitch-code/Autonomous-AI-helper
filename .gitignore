@@ -40,3 +40,5 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+
+legacy/
