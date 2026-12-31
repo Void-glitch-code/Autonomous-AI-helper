@@ -16,7 +16,7 @@ except ModuleNotFoundError:
     groq_stub.Groq = _GroqUnavailable
     sys.modules["groq"] = groq_stub
 
-import api
+from app.api.v1 import api 
 
 client = TestClient(api.app)
 
