@@ -61,7 +61,6 @@ class MarkdownDocumentProcessor:
 
         for line in markdown.splitlines():
             stripped = line.strip()
-
             fence_match = re.match(r"^(`{3,}|~{3,})", stripped)
 
             if fence_match:
@@ -117,9 +116,6 @@ class MarkdownDocumentProcessor:
             for heading_path, lines in sections
             if (text := "\n".join(lines).strip())
         ]
-        
-
-    
 
     def _split_tokens(self, text: str) -> list[list[int]]:
         token_ids = self.tokenizer.encode(
@@ -145,7 +141,14 @@ class MarkdownDocumentProcessor:
 
         return chunks
 
-    def process_file(self, file_path: str | Path) -> list[DocumentChunk]:
+    def process_file(
+        self,
+        file_path: str | Path,
+        version: int = 1,
+    ) -> list[DocumentChunk]:
+        if version < 1:
+            raise ValueError("version must be at least 1.")
+
         path = Path(file_path).resolve()
 
         if not path.is_file():
@@ -178,9 +181,10 @@ class MarkdownDocumentProcessor:
                 ).hexdigest()
 
                 identity = (
-                    f"{path.as_posix()}|"
+                    f"{path.name}|"
                     f"{heading_path}|"
-                    f"{content_hash}"
+                    f"{content_hash}|"
+                    f"v{version}"
                 )
 
                 chunk_id = hashlib.sha256(
@@ -206,7 +210,11 @@ class MarkdownDocumentProcessor:
         self,
         directory: str | Path,
         recursive: bool = True,
+        version: int = 1,
     ) -> list[DocumentChunk]:
+        if version < 1:
+            raise ValueError("version must be at least 1.")
+
         root = Path(directory).resolve()
 
         if not root.is_dir():
@@ -218,6 +226,8 @@ class MarkdownDocumentProcessor:
         all_chunks: list[DocumentChunk] = []
 
         for file_path in files:
-            all_chunks.extend(self.process_file(file_path))
+            all_chunks.extend(
+                self.process_file(file_path, version=version)
+            )
 
         return all_chunks
