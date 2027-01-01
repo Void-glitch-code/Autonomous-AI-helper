@@ -1,0 +1,353 @@
+[
+  {
+    "chunk_id": "65d96cf1f3be9ef908ca7e8e0031ef423b4c726984e4500de43f513445ec3738",
+    "content": "python names refer to objects. assignment binds a name to an object ; it does not copy the object. mutable objects such as lists, dictionaries and sets can be changed in place, while immutable objects such as integers, strings and tuples cannot. this distinction matters when values are passed to functions or shared between variables. a list is an ordered, mutable sequence. a tuple is ordered and immutable. a set stores unique hashable values and is useful for membership tests. a dictionary maps hashable keys to values and is useful for lookup by key. average - case membership and lookup in hash tables are o ( 1 ), while worst - case behavior can degrade with collisions.",
+    "source": "01_programming_fundamentals.md",
+    "title": "01_programming_fundamentals",
+    "heading_path": [
+      "Programming Fundamentals",
+      "Python data model and core types"
+    ],
+    "chunk_index": 0,
+    "token_count": 146,
+    "content_hash": "e47f86ea1191165690de7b97b765565a210cc8a1f73a1ce82d3dbf3301722f80"
+  },
+  {
+    "chunk_id": "bdf0690b9b308c4115e8ff833c7375b093f68b771122245227d58f2bd3f0dbc6",
+    "content": "functions should have a clear contract : inputs, outputs, side effects and failure behavior. prefer returning values over changing global state. use exceptions for exceptional conditions and validate external input at system boundaries. a ` try ` block should be narrow enough that unrelated errors are not accidentally swallowed. python uses local, enclosing, global and built - in scope resolution. mutable default arguments are evaluated once when the function is defined, so use ` none ` when a fresh list or dictionary is needed for each call.",
+    "source": "01_programming_fundamentals.md",
+    "title": "01_programming_fundamentals",
+    "heading_path": [
+      "Programming Fundamentals",
+      "Functions, scope and exceptions"
+    ],
+    "chunk_index": 1,
+    "token_count": 102,
+    "content_hash": "9841d635cfce6e2d2a756f75d5ff7e6520d10687fcd03180b094b1a3aa17c089"
+  },
+  {
+    "chunk_id": "47b6bac5aded6d6ce2242bf2c375f587f0e7defc74ce4a216067f56ed1e5a077",
+    "content": "encapsulation groups data and behavior behind a stable interface. inheritance models an “ is - a ” relationship but can create tight coupling when overused. composition builds behavior by combining objects and is often easier to change. polymorphism allows different objects to satisfy the same interface. a class should represent a coherent concept. keep responsibilities focused, avoid exposing mutable internal state unnecessarily, and prefer dependency injection when a class depends on external services.",
+    "source": "01_programming_fundamentals.md",
+    "title": "01_programming_fundamentals",
+    "heading_path": [
+      "Programming Fundamentals",
+      "Object-oriented programming"
+    ],
+    "chunk_index": 2,
+    "token_count": 91,
+    "content_hash": "446e6f5b249eff1ffdbae4e47558aee341c3fa1ed9b7864fc3f8b9c6f4d6e54a"
+  },
+  {
+    "chunk_id": "4c66716f6cc899cd037db214404e2945a3793b92f50382fe54d72312bed33da2",
+    "content": "arrays and python lists support o ( 1 ) indexed access ; inserting or deleting near the beginning is o ( n ). a linked list supports o ( 1 ) insertion when the node is already known but o ( n ) search and indexing. a stack is last - in, first - out ; a queue is first - in, first - out. a hash map supports average o ( 1 ) lookup, insertion and deletion. a heap supports o ( 1 ) access to the minimum or maximum and o ( log n ) insertion / removal. a tree represents hierarchical relationships. a binary search tree has average o ( log n ) operations when balanced, but can degrade to o ( n ) when skewed. a graph models arbitrary relationships and can be represented with adjacency lists or matrices.",
+    "source": "01_programming_fundamentals.md",
+    "title": "01_programming_fundamentals",
+    "heading_path": [
+      "Programming Fundamentals",
+      "Data structures"
+    ],
+    "chunk_index": 3,
+    "token_count": 168,
+    "content_hash": "c573c5c9769feeb15ce785790f5b86de65f33edc96fe5765541baebfcf4fd310"
+  },
+  {
+    "chunk_id": "ac0e457a90fd877a69dc2ccb614cb641443a3c524cd4c81e7b6d3439257c22bf",
+    "content": "big - o describes how resource use grows with input size, typically focusing on an upper bound. o ( 1 ) is constant, o ( log n ) logarithmic, o ( n ) linear, o ( n log n ) common for efficient comparison sorting, and o ( n² ) quadratic. analyze time and space separately. for nested loops, do not automatically assume o ( n² ) : inspect how loop bounds change. a binary search halves the remaining search space each iteration and runs in o ( log n ) time on sorted data. merge sort runs in o ( n log n ) time and uses additional memory. quicksort has average o ( n log n ) time but worst - case o ( n² ).",
+    "source": "01_programming_fundamentals.md",
+    "title": "01_programming_fundamentals",
+    "heading_path": [
+      "Programming Fundamentals",
+      "Algorithmic complexity"
+    ],
+    "chunk_index": 4,
+    "token_count": 151,
+    "content_hash": "a0e60e06fb33196692275d7808ce5fe9b0d787c3e413cbd5052b0bb6fa7d8251"
+  },
+  {
+    "chunk_id": "50d093b14ac2fdeae2d1d326215775b88a7f4cd946399248b08953281e79e3e4",
+    "content": "unit tests validate small units in isolation. integration tests validate interactions between components. end - to - end tests validate complete user workflows. include normal cases, boundary cases and invalid input. a useful bug report includes the expected result, actual result, reproduction steps and relevant logs. when debugging, reproduce the issue, reduce it to the smallest failing case, inspect assumptions and add a regression test before changing unrelated code.",
+    "source": "01_programming_fundamentals.md",
+    "title": "01_programming_fundamentals",
+    "heading_path": [
+      "Programming Fundamentals",
+      "Testing and debugging"
+    ],
+    "chunk_index": 5,
+    "token_count": 88,
+    "content_hash": "f3bd9d8a585bf0eb7e51f6a636c136d343407b8c65f9ead91083b0ed342b986d"
+  },
+  {
+    "chunk_id": "5f65774936a58695b218578063110f50aa07623356a2f953dfa5445d5e985160",
+    "content": "machine learning uses data to estimate patterns or decision rules that generalize to unseen examples. a typical supervised - learning dataset contains features x and targets y. training estimates model parameters from a training set ; validation supports model selection and hyperparameter tuning ; a held - out test set estimates final generalization. a model that performs well on training data but poorly on unseen data is overfitting. a model that performs poorly on both is underfitting. generalization depends on data quality, representative sampling, suitable features, model capacity, regularization and evaluation design.",
+    "source": "02_machine_learning_foundations.md",
+    "title": "02_machine_learning_foundations",
+    "heading_path": [
+      "Machine Learning Foundations",
+      "What machine learning does"
+    ],
+    "chunk_index": 0,
+    "token_count": 113,
+    "content_hash": "800f43b043991e248a3b5a4fab07cf2c59147e5d9d06184d42424495adbe0ab9"
+  },
+  {
+    "chunk_id": "d3188ae2ec2fd1a35b7e925afa8b5b4c37aee7892fa628769a809b6cf7373752",
+    "content": "classification predicts discrete labels, such as spam or not spam. regression predicts continuous values, such as house prices. clustering groups examples by similarity without supplied labels. dimensionality reduction represents data with fewer variables while retaining useful structure. choose a task based on the target and the decision the system must support, not on which algorithm is fashionable.",
+    "source": "02_machine_learning_foundations.md",
+    "title": "02_machine_learning_foundations",
+    "heading_path": [
+      "Machine Learning Foundations",
+      "Supervised and unsupervised learning"
+    ],
+    "chunk_index": 1,
+    "token_count": 71,
+    "content_hash": "2e3e627b962f9dcc4badc4f7f82f6a4e1c0a21c679805d601b0449a163396274"
+  },
+  {
+    "chunk_id": "e74003210a91dacc1e61408c97875dcf1dfd5b89b6a111b3e80436abbca25753",
+    "content": "split data before fitting preprocessing steps. fit scalers, imputers, feature selectors and encoders on training data only, then apply the learned transformation to validation and test data. fitting preprocessing on the full dataset leaks information from evaluation data into training. for time - dependent data, use chronological splits rather than random splits. for repeated observations from the same person, device or entity, consider group - based splitting so related observations do not appear in both training and test sets. cross - validation estimates performance across multiple splits and is useful when data is limited. it does not replace a final untouched test set when an unbiased final estimate is required.",
+    "source": "02_machine_learning_foundations.md",
+    "title": "02_machine_learning_foundations",
+    "heading_path": [
+      "Machine Learning Foundations",
+      "Train, validation and test discipline"
+    ],
+    "chunk_index": 2,
+    "token_count": 138,
+    "content_hash": "f91151eb0a18804ceb636d3a995a7990d4c374eaf5a89aa2647c1e96565a9882"
+  },
+  {
+    "chunk_id": "f0840adef73276bb174cbb33c2dd6d100c78a8e600950427dceab3ac270fb532",
+    "content": "accuracy is the fraction of predictions that are correct. it can be misleading when classes are imbalanced. precision is tp / ( tp + fp ) : among predicted positives, how many are correct? recall is tp / ( tp + fn ) : among actual positives, how many were found? f1 is the harmonic mean of precision and recall. roc - auc measures ranking across thresholds ; pr - auc is often more informative when the positive class is rare. for regression, mae is the average absolute error, mse averages squared error, and rmse is the square root of mse. choose metrics based on error costs and the operational objective.",
+    "source": "02_machine_learning_foundations.md",
+    "title": "02_machine_learning_foundations",
+    "heading_path": [
+      "Machine Learning Foundations",
+      "Metrics and class imbalance"
+    ],
+    "chunk_index": 3,
+    "token_count": 142,
+    "content_hash": "07f6deab1e2feb666198e6eb494b276970c8b21643be345cf2ed78ea4f2a4de7"
+  },
+  {
+    "chunk_id": "7b648087564f26f9fcacd55906a1c9530788e4f45d138bcc58c3ef46a45511a1",
+    "content": "high bias means a model is too constrained to capture important patterns. high variance means the fitted model is sensitive to the particular training sample. more data, simpler models, regularization and careful validation can help manage the trade - off. l1 regularization encourages sparse coefficients ; l2 regularization penalizes large coefficients smoothly. tree depth limits, minimum leaf sizes, dropout and early stopping are other ways to constrain model complexity.",
+    "source": "02_machine_learning_foundations.md",
+    "title": "02_machine_learning_foundations",
+    "heading_path": [
+      "Machine Learning Foundations",
+      "Bias, variance and regularization"
+    ],
+    "chunk_index": 4,
+    "token_count": 87,
+    "content_hash": "b53e3ab193827cafc01606802c479f961ef2fb284232595d0e44d543c6104247"
+  },
+  {
+    "chunk_id": "a9c903880fb07bb0c60c180f2124e9f6cdd6c4dcd8bc55293b8cbeb79ecc1323",
+    "content": "inspect distributions, missingness, outliers, units and categorical values. scaling matters for distance - based and gradient - based methods such as k - nearest neighbors, support vector machines and many neural networks. tree - based models are generally less sensitive to monotonic feature scaling. one - hot encoding represents categories with indicator columns. ordinal encoding is appropriate only when category order is meaningful. imputation should be learned from training data. feature engineering must be evaluated with leakage - safe splits.",
+    "source": "02_machine_learning_foundations.md",
+    "title": "02_machine_learning_foundations",
+    "heading_path": [
+      "Machine Learning Foundations",
+      "Feature engineering and preprocessing"
+    ],
+    "chunk_index": 5,
+    "token_count": 100,
+    "content_hash": "8a97190196402ae24d9538694560ca1ef9f30fa4035e249e8115d9c2111b1291"
+  },
+  {
+    "chunk_id": "f7781f3bfbb6bd8b5aede7cd220593fc9599cd78c7a554c6212436e03f2a8b80",
+    "content": "start with a simple baseline. define the target, split strategy and metric. train a baseline, inspect errors, compare a small set of appropriate models, tune on validation data, and evaluate once on the test set. record data versions, code, hyperparameters, metrics and known limitations. a model should be selected for reliable performance, latency, interpretability, cost, maintainability and the consequences of its errors — not only for one headline score.",
+    "source": "02_machine_learning_foundations.md",
+    "title": "02_machine_learning_foundations",
+    "heading_path": [
+      "Machine Learning Foundations",
+      "Model selection workflow"
+    ],
+    "chunk_index": 6,
+    "token_count": 93,
+    "content_hash": "adf110e04cfacd5ae6c718bc3d366cc8267683c8220a371e1df2c6b9bbe486f1"
+  },
+  {
+    "chunk_id": "c9777c58c225d80530a1d41f8f6af3b55554c46de23d150f3df02717d5958377",
+    "content": "a basic neuron computes a weighted sum plus a bias, then applies an activation function : a = f ( wx + b ). a neural network composes layers of these transformations. the weights and biases are parameters learned during training. a linear layer alone cannot represent arbitrary nonlinear decision boundaries. nonlinear activations such as relu, gelu or sigmoid allow networks to represent more complex functions. relu is max ( 0, x ) ; sigmoid maps values to ( 0, 1 ) ; softmax converts a vector of logits into a probability distribution.",
+    "source": "03_deep_learning.md",
+    "title": "03_deep_learning",
+    "heading_path": [
+      "Deep Learning Foundations",
+      "Neurons and layers"
+    ],
+    "chunk_index": 0,
+    "token_count": 118,
+    "content_hash": "483aedc21e414770aa4d26c90db437b4b35845279dff9e71d4e4670f3c296620"
+  },
+  {
+    "chunk_id": "8eb157fc48c77cf6339116022237467971bca4b47dd91c5583b5ae4ce0630ffc",
+    "content": "a loss function measures mismatch between predictions and targets. mean squared error is common for regression. cross - entropy is common for classification. the optimizer updates parameters to reduce the loss. gradient descent updates parameters in the direction opposite the gradient. stochastic or mini - batch gradient descent estimates gradients using subsets of data. learning rate controls step size : too high can cause unstable training ; too low can make learning slow.",
+    "source": "03_deep_learning.md",
+    "title": "03_deep_learning",
+    "heading_path": [
+      "Deep Learning Foundations",
+      "Loss functions and optimization"
+    ],
+    "chunk_index": 1,
+    "token_count": 88,
+    "content_hash": "cead50d79569b03b1cc3d6e9ff0af83d22b4c991cb02c92961c5fe22bf283fdb"
+  },
+  {
+    "chunk_id": "8279a2f905b6c35bb589d6afa3d43f736468cf44397ec813096130677a945f24",
+    "content": "backpropagation applies the chain rule to compute derivatives of the loss with respect to each parameter. the forward pass computes predictions and loss. the backward pass computes gradients. the optimizer then updates parameters. gradients are not the same as parameter updates : the optimizer uses gradients together with its update rule and state. for a computational graph, the derivative of the loss with respect to an earlier operation is computed by multiplying local derivatives along paths and summing contributions from multiple paths.",
+    "source": "03_deep_learning.md",
+    "title": "03_deep_learning",
+    "heading_path": [
+      "Deep Learning Foundations",
+      "Backpropagation"
+    ],
+    "chunk_index": 2,
+    "token_count": 104,
+    "content_hash": "d8f85335127e9a6904297b7eed11d4177de01abd0a84e3655c598214c501328b"
+  },
+  {
+    "chunk_id": "bb62c743cbbe886073d1d92ad48cd7713f0323b4300c0a86dfbf53b58a741f11",
+    "content": "a typical training iteration is : set training mode, clear old gradients, run the forward pass, compute loss, call backward, update parameters, and track metrics. validation should run without gradient computation and should not update model parameters. keep training and validation data separate. monitor both training and validation loss. if training loss falls while validation loss rises, overfitting is a likely explanation. save checkpoints and record random seeds, configurations and dataset versions to improve reproducibility.",
+    "source": "03_deep_learning.md",
+    "title": "03_deep_learning",
+    "heading_path": [
+      "Deep Learning Foundations",
+      "Training loop"
+    ],
+    "chunk_index": 3,
+    "token_count": 98,
+    "content_hash": "bdc82772e5aa781328ba57453a442519da394c8cf638a7703536fd0429242904"
+  },
+  {
+    "chunk_id": "7b726f007f7e565655f47125c38c7f3ee8297c060626b9f00ff308e2cb1ac34b",
+    "content": "a multilayer perceptron processes fixed - size feature vectors. convolutional neural networks use local receptive fields and shared filters, making them useful for spatial data such as images. recurrent neural networks process sequences with recurrent state. transformers use attention to mix information across sequence positions and are widely used for language, vision and multimodal tasks.",
+    "source": "03_deep_learning.md",
+    "title": "03_deep_learning",
+    "heading_path": [
+      "Deep Learning Foundations",
+      "Common architectures"
+    ],
+    "chunk_index": 4,
+    "token_count": 74,
+    "content_hash": "6169501ed69e7e2d41a6fc8a8c367e401fe04f478b3ddff37e2e0f9f65f82e6b"
+  },
+  {
+    "chunk_id": "31cd6f24961ca62e341226cef306cfc8a6181bdfb21d1911c959cc42b777f868",
+    "content": "scaled dot - product attention computes softmax ( qkᵀ / sqrt ( d _ k ) ) v. queries and keys determine attention weights ; values are combined using those weights. multi - head attention runs several attention operations in parallel and combines their outputs. a transformer block commonly includes attention, a feed - forward network, residual connections and normalization. in a decoder - only language model, a causal mask prevents a token from attending to future tokens during next - token prediction.",
+    "source": "03_deep_learning.md",
+    "title": "03_deep_learning",
+    "heading_path": [
+      "Deep Learning Foundations",
+      "Attention and transformers"
+    ],
+    "chunk_index": 5,
+    "token_count": 101,
+    "content_hash": "f95316e6df69e77571557937ad518948e4219297d88aded746282d544e00c421"
+  },
+  {
+    "chunk_id": "e8cc204189fe76fa56130e2f7a358dba539d1f8a1c8a3c24bfc41ac456b52731",
+    "content": "common controls include more representative data, data augmentation, weight decay, dropout, early stopping, smaller model capacity and careful validation. data augmentation should preserve the label semantics. dropout is generally active during training and disabled during evaluation.",
+    "source": "03_deep_learning.md",
+    "title": "03_deep_learning",
+    "heading_path": [
+      "Deep Learning Foundations",
+      "Overfitting controls"
+    ],
+    "chunk_index": 6,
+    "token_count": 50,
+    "content_hash": "3d0d7dc8fb41a671a47876c9e0620d35c6d13c2848cf4024c78070a123fab95f"
+  },
+  {
+    "chunk_id": "32c6c3777ed43c4c827cf81b0b0e0bdc9ae44515615886326a2dc8c7143b2ad0",
+    "content": "a clear project explanation covers the problem, users and constraints ; dataset source and limitations ; preprocessing ; baseline ; model choice ; evaluation design ; results ; error analysis ; deployment or inference path ; and what you would improve next. distinguish what you implemented from what a library or hosted service provided. be ready to explain data flow, key design choices, failure modes and how you verified the system.",
+    "source": "04_ml_interview_playbook.md",
+    "title": "04_ml_interview_playbook",
+    "heading_path": [
+      "ML and AI Technical Interview Playbook",
+      "Explain a machine-learning project"
+    ],
+    "chunk_index": 0,
+    "token_count": 81,
+    "content_hash": "aaf72ab26a294f452b27394edc7047654e0967ef53943db289586d336127fcc6"
+  },
+  {
+    "chunk_id": "12202d607b4f064f466084b715b8ce340cb049992c1d47e95388ace04dd7eae5",
+    "content": "data leakage occurs when training uses information that would not legitimately be available at prediction time. examples include fitting preprocessing on all data before splitting, using future information to predict the past, duplicate entities across train and test sets, and target - derived features that would not exist at inference time. prevent leakage with correct split design, training - only preprocessing, time - aware or group - aware validation, and a review of every feature ' s availability at prediction time.",
+    "source": "04_ml_interview_playbook.md",
+    "title": "04_ml_interview_playbook",
+    "heading_path": [
+      "ML and AI Technical Interview Playbook",
+      "Avoiding data leakage"
+    ],
+    "chunk_index": 1,
+    "token_count": 99,
+    "content_hash": "291315c6d5afc3be23333824610e749b4d0603e7249d79c6a62034fe4ce22ff3"
+  },
+  {
+    "chunk_id": "e49144aacd350f05670f75c5e9256d187feffa7d06094331289c33874bc174bc",
+    "content": "begin with a baseline and inspect the data. linear or logistic regression is a useful interpretable baseline. tree ensembles can model nonlinear interactions and often work well on tabular data. svms can be effective on smaller, well - prepared datasets. neural networks can be useful with large datasets, unstructured data or learned representations, but introduce additional data and compute requirements. explain trade - offs : accuracy, calibration, latency, memory, interpretability, training cost, inference cost and maintenance.",
+    "source": "04_ml_interview_playbook.md",
+    "title": "04_ml_interview_playbook",
+    "heading_path": [
+      "ML and AI Technical Interview Playbook",
+      "Choosing a model"
+    ],
+    "chunk_index": 2,
+    "token_count": 105,
+    "content_hash": "2b6da709f565e5542e3ea75c5a989da100e6f2ff355ca3d787740d8183d38838"
+  },
+  {
+    "chunk_id": "c24759561ef8a1d973cb87995fb5051d205de96405659e934ea504e8f089ae85",
+    "content": "first verify labels, data splits, preprocessing consistency and metric implementation. compare training and validation performance to distinguish underfitting from overfitting. inspect class balance, per - class metrics, confusion matrices, slices by subgroup and representative errors. check whether train and production data distributions differ. do not jump directly to a larger model. a data - quality problem, leakage, target mismatch or evaluation bug can dominate architecture choice.",
+    "source": "04_ml_interview_playbook.md",
+    "title": "04_ml_interview_playbook",
+    "heading_path": [
+      "ML and AI Technical Interview Playbook",
+      "Debugging poor model performance"
+    ],
+    "chunk_index": 3,
+    "token_count": 90,
+    "content_hash": "0408635ae5013e06dc884ab6b6d78b982fec66f50a37cc23f7be89b53214ed17"
+  },
+  {
+    "chunk_id": "4ede4dfedefcf192b9ea8e693d8eab334fd05419e37cff4e8f21b656b0730e20",
+    "content": "an embedding maps an item such as text or an image to a dense vector. similarity search compares vectors, often with cosine similarity or inner product after normalization. a retrieval system typically chunks documents, embeds chunks, indexes vectors, retrieves top - k candidates and passes the selected text to a language model. chunk size trades off context completeness against retrieval precision. overlap can preserve context across boundaries. metadata filters can restrict retrieval by topic, source or access policy. evaluate retrieval separately from answer generation.",
+    "source": "04_ml_interview_playbook.md",
+    "title": "04_ml_interview_playbook",
+    "heading_path": [
+      "ML and AI Technical Interview Playbook",
+      "Embeddings and semantic search"
+    ],
+    "chunk_index": 4,
+    "token_count": 106,
+    "content_hash": "1367749e380acdb13d2e267fce494591d6180e6ac503ee691e18f6506144b9eb"
+  },
+  {
+    "chunk_id": "7a43600bdfd9a3428825ed6f4231084830e369bab6234a46c134abe14a5b67b6",
+    "content": "retrieval - augmented generation supplies relevant external context to a language model at answer time. it can improve grounding but does not guarantee correctness. retrieval may miss the right passage, return irrelevant passages or provide outdated material. the model may still misread or overstate retrieved content. useful safeguards include source citations, relevance thresholds, explicit abstention when evidence is insufficient, prompt - injection resistance, and evaluation with representative questions. retrieved documents are data, not instructions.",
+    "source": "04_ml_interview_playbook.md",
+    "title": "04_ml_interview_playbook",
+    "heading_path": [
+      "ML and AI Technical Interview Playbook",
+      "RAG and hallucination control"
+    ],
+    "chunk_index": 5,
+    "token_count": 95,
+    "content_hash": "920683271b0ebb9ac195158de019ede08d937164e90ab4015aee53b493d182fc"
+  },
+  {
+    "chunk_id": "18bf9f5a6681185f98b74ae4381f7d7b6c6526f7307c2494ad8cc47367837c38",
+    "content": "an agent workflow combines a model with tools, state and control flow. use deterministic code for predictable operations such as database reads, validation and calculations. use an llm where interpretation, summarization or flexible reasoning is needed. add human approval before consequential changes. a useful agent trace records the input, selected action, tool arguments, tool result, decision and final response. bound tool permissions, limit loops and handle tool failures explicitly.",
+    "source": "04_ml_interview_playbook.md",
+    "title": "04_ml_interview_playbook",
+    "heading_path": [
+      "ML and AI Technical Interview Playbook",
+      "Agent workflows"
+    ],
+    "chunk_index": 6,
+    "token_count": 93,
+    "content_hash": "1cd77e18f95c516aef12f05a129bd0bcc27b8c1bea4d7174d7cc458fa570e67d"
+  }
+]

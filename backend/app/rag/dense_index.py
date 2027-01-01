@@ -31,7 +31,7 @@ class DenseVectorIndex:
         self.batch_size = batch_size
 
         self.model = SentenceTransformer(model_name)
-        self.dimension = self.model.get_sentence_embedding_dimension()
+        self.dimension = self.model.get_embedding_dimension()
 
         if not self.dimension:
             raise RuntimeError("Could not determine embedding dimension.")
@@ -135,6 +135,12 @@ class DenseVectorIndex:
 
         with metadata_path.open("r", encoding="utf-8") as file:
             loaded_chunks = json.load(file)
+        
+        if not loaded_chunks:
+            raise ValueError("loaded dense index contains no chunks.")
+        
+        if loaded_index.ntotal == 0:
+            raise ValueError("Loaded FAISS index contains no vectors.")    
 
         if loaded_index.d != self.dimension:
             raise ValueError("Loaded index dimension does not match model.")

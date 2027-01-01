@@ -1,0 +1,8 @@
+{
+  "index_version": 1,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimension": 384,
+  "chunk_count": 27,
+  "index_type": "IndexFlatIP",
+  "normalized_embeddings": true
+}
