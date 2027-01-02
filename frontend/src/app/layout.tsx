@@ -1,5 +1,5 @@
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -16,9 +16,29 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Pathway — Your AI Learning Workspace",
+  applicationName: "Pathway",
+  title: {
+    default: "Pathway — Your AI Learning Workspace",
+    template: "%s | Pathway",
+  },
   description:
-    "An intelligent learning workspace that turns your goals into structured, measurable progress.",
+    "An intelligent learning workspace powered by Zera. Turn learning goals into structured, measurable progress.",
+  category: "education",
+  keywords: [
+    "AI learning",
+    "personal learning workspace",
+    "AI tutor",
+    "learning roadmap",
+    "technical interview preparation",
+    "skill development",
+  ],
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f5f2ec",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -28,9 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body
-        className={`${manrope.variable} ${spaceGrotesk.variable}`}
-      >
+      <body className={`${manrope.variable} ${spaceGrotesk.variable}`}>
         {children}
       </body>
     </html>
