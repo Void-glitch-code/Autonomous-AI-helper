@@ -1,0 +1,168 @@
+
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  --background: #f5f2ec;
+  --surface: #fffefa;
+  --surface-raised: #ffffff;
+  --surface-muted: #eeeae2;
+
+  --foreground: #20211f;
+  --foreground-secondary: #686760;
+  --foreground-muted: #99958c;
+
+  --accent: #f47b35;
+  --accent-hover: #df6828;
+  --accent-soft: #fce9dc;
+  --accent-contrast: #ffffff;
+
+  --border: #e7e2d9;
+  --border-strong: #d8d1c5;
+
+  --success: #36846a;
+  --warning: #c58a32;
+  --danger: #c75b52;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  --shadow-soft: 0 8px 30px rgba(40, 34, 24, 0.045);
+  --shadow-elevated: 0 18px 55px rgba(40, 34, 24, 0.09);
+
+  --sidebar-width: 248px;
+  --topbar-height: 76px;
+
+  --motion-fast: 160ms;
+  --motion-normal: 260ms;
+  --motion-slow: 420ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: var(--foreground);
+  background: #f8c29f;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(244, 123, 53, 0.55);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-space-grotesk), sans-serif;
+  letter-spacing: -0.045em;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+::placeholder {
+  color: var(--foreground-muted);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6cfc3 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: #d6cfc3;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
