@@ -1,27 +1,31 @@
 
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Activity,
+  ArrowDown,
+  ArrowUpRight,
   BookOpen,
   BrainCircuit,
   ChartNoAxesCombined,
-  ClipboardList,
+  Check,
+  ChevronRight,
   Compass,
   GraduationCap,
   LayoutDashboard,
   Settings2,
   X,
-  ArrowUpRight,
+  Layers3,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { ZeraMark } from "@/components/brand/zera-mark";
 
 const navigation = [
   {
-    label: "WORKSPACE",
+    label: "YOUR SPACE",
     items: [
       { name: "Overview", href: "/", icon: LayoutDashboard },
       { name: "Learning path", href: "/roadmap", icon: Compass },
@@ -29,7 +33,7 @@ const navigation = [
     ],
   },
   {
-    label: "LEARNING",
+    label: "DEVELOPMENT",
     items: [
       { name: "AI Tutor", href: "/tutor", icon: BrainCircuit },
       { name: "Interviews", href: "/interviews", icon: GraduationCap },
@@ -37,10 +41,9 @@ const navigation = [
     ],
   },
   {
-    label: "INSIGHTS",
+    label: "INTELLIGENCE",
     items: [
       { name: "Diagnostics", href: "/diagnostics", icon: Activity },
-      { name: "Activity log", href: "/logs", icon: ClipboardList },
     ],
   },
 ];
@@ -52,6 +55,7 @@ type SidebarProps = {
 
 export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const [workspaceOpen, setWorkspaceOpen] = useState(false);
 
   return (
     <>
@@ -59,78 +63,117 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
         <button
           aria-label="Close navigation"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-40 bg-[#171815]/40 backdrop-blur-sm lg:hidden"
         />
       )}
 
       <motion.aside
         initial={false}
         animate={{ x: mobileOpen ? 0 : undefined }}
-        className={`fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-[var(--border)] bg-[var(--surface)] transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-[var(--border)] bg-[#FBFAF7] transition-transform duration-300 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* Platform identity */}
-        <div className="flex h-[84px] items-center justify-between px-7">
-          <Link
-            href="/"
-            onClick={onClose}
-            className="flex items-center gap-3"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#252622]">
-              <ZeraMark width={27} height={27} aria-hidden="true" />
-            </div>
+        {/* Workspace selector */}
+        <div className="relative px-5 pb-6 pt-6">
+          <div className="flex items-center justify-between">
+            <button
+              onClick={() => setWorkspaceOpen((open) => !open)}
+              aria-expanded={workspaceOpen}
+              aria-haspopup="true"
+              className="group flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-transparent p-2 text-left transition hover:border-[var(--border)] hover:bg-white"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#252622]">
+                <Layers3 size={19} className="text-[#F49A65]" />
+              </div>
 
-            <div>
-              <p className="font-display text-[20px] font-bold tracking-[-0.9px]">
-                pathway<span className="text-[var(--accent)]">.</span>
-              </p>
-              <p className="text-[9px] font-semibold uppercase tracking-[1.8px] text-[var(--foreground-muted)]">
-                Learning workspace
-              </p>
-            </div>
-          </Link>
+              <div className="min-w-0 flex-1">
+                <p className="text-[12px] font-bold tracking-tight text-[var(--foreground)]">
+                  Personal workspace
+                </p>
+                <p className="mt-0.5 text-[10px] text-[var(--foreground-muted)]">
+                  Private learning environment
+                </p>
+              </div>
 
-          <button
-            onClick={onClose}
-            aria-label="Close menu"
-            className="rounded-lg p-2 text-[var(--foreground-secondary)] transition hover:bg-[var(--surface-muted)] lg:hidden"
-          >
-            <X size={19} />
-          </button>
+              <ArrowDown
+                size={14}
+                className={`shrink-0 text-[var(--foreground-muted)] transition ${
+                  workspaceOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            <button
+              onClick={onClose}
+              aria-label="Close menu"
+              className="ml-1 rounded-lg p-2 text-[var(--foreground-secondary)] hover:bg-[var(--surface-muted)] lg:hidden"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {workspaceOpen && (
+            <div className="absolute left-5 right-5 top-[82px] z-[60] overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2 shadow-[0_16px_40px_rgba(30,28,22,0.12)]">
+              <div className="px-3 py-2">
+                <p className="text-[9px] font-bold tracking-[1.5px] text-[var(--foreground-muted)]">
+                  CURRENT WORKSPACE
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-lg bg-[var(--background)] px-3 py-3">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#252622]">
+                  <Layers3 size={15} className="text-[#F49A65]" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold">Personal workspace</p>
+                  <p className="text-[10px] text-[var(--foreground-muted)]">
+                    Active environment
+                  </p>
+                </div>
+                <Check size={15} className="text-[var(--accent)]" />
+              </div>
+
+              <Link
+                href="/settings"
+                onClick={() => {
+                  setWorkspaceOpen(false);
+                  onClose();
+                }}
+                className="mt-1 flex items-center gap-3 rounded-lg px-3 py-3 text-xs font-medium text-[var(--foreground-secondary)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+              >
+                <Settings2 size={15} />
+                Workspace settings
+                <ArrowUpRight size={13} className="ml-auto" />
+              </Link>
+            </div>
+          )}
         </div>
 
-        {/* Zera identity panel */}
-        <div className="mx-5 mb-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] p-3.5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)]">
-              <ZeraMark width={23} height={23} aria-hidden="true" />
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-bold tracking-tight">
-                Zera
-              </p>
-              <p className="text-[10px] text-[var(--foreground-muted)]">
-                Autonomous learning agent
-              </p>
-            </div>
-
-            <div
-              className="h-2 w-2 rounded-full bg-[var(--success)]"
-              aria-label="Agent interface available"
-            />
+        {/* Zera identity */}
+        <div className="mx-5 mb-8 flex items-center gap-2.5 border-b border-[var(--border)] pb-5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)]">
+            <ZeraMark width={19} height={19} aria-hidden="true" />
           </div>
+          <div>
+            <p className="text-[11px] font-bold tracking-tight">Zera</p>
+            <p className="text-[9px] text-[var(--foreground-muted)]">
+              Learning intelligence
+            </p>
+          </div>
+          <span className="ml-auto text-[9px] font-semibold tracking-wider text-[var(--foreground-muted)]">
+            AI
+          </span>
         </div>
 
         {/* Navigation */}
         <nav
           aria-label="Main navigation"
-          className="flex-1 space-y-7 overflow-y-auto px-4 pb-5"
+          className="flex-1 space-y-8 overflow-y-auto px-5 pb-5"
         >
           {navigation.map((group) => (
             <section key={group.label}>
-              <p className="mb-2 px-3 text-[10px] font-bold tracking-[1.8px] text-[var(--foreground-muted)]">
+              <p className="mb-3 px-2 text-[9px] font-bold tracking-[1.8px] text-[var(--foreground-muted)]">
                 {group.label}
               </p>
 
@@ -145,16 +188,16 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                       href={item.href}
                       onClick={onClose}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative flex items-center gap-3 rounded-xl px-3 py-[11px] text-[13px] font-semibold transition-colors ${
+                      className={`group relative flex items-center gap-3 rounded-lg px-3 py-3 text-[12px] transition-colors ${
                         active
-                          ? "bg-[var(--accent-soft)] text-[var(--accent-hover)]"
-                          : "text-[var(--foreground-secondary)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                          ? "font-bold text-[var(--foreground)]"
+                          : "font-medium text-[var(--foreground-secondary)] hover:bg-white hover:text-[var(--foreground)]"
                       }`}
                     >
                       {active && (
                         <motion.div
                           layoutId="active-navigation"
-                          className="absolute inset-0 rounded-xl border border-[#f4c7a9]"
+                          className="absolute inset-0 rounded-lg border border-[#EBC8B1] bg-[#F8EDE4]"
                           transition={{
                             type: "spring",
                             stiffness: 380,
@@ -164,49 +207,76 @@ export function Sidebar({ mobileOpen, onClose }: SidebarProps) {
                       )}
 
                       <Icon
-                        size={17}
-                        strokeWidth={active ? 2.3 : 1.8}
-                        className="relative"
+                        size={16}
+                        strokeWidth={active ? 2.2 : 1.7}
+                        className={`relative z-10 ${
+                          active
+                            ? "text-[var(--accent-hover)]"
+                            : "text-[var(--foreground-muted)] group-hover:text-[var(--foreground)]"
+                        }`}
                       />
+                      <span className="relative z-10">{item.name}</span>
 
-                      <span className="relative">{item.name}</span>
+                      {active && (
+                        <ChevronRight
+                          size={14}
+                          className="relative z-10 ml-auto text-[var(--accent)]"
+                        />
+                      )}
                     </Link>
                   );
                 })}
               </div>
             </section>
           ))}
+
+          <section>
+            <p className="mb-3 px-2 text-[9px] font-bold tracking-[1.8px] text-[var(--foreground-muted)]">
+              HISTORY
+            </p>
+            <Link
+              href="/logs"
+              onClick={onClose}
+              className={`flex items-center gap-3 rounded-lg px-3 py-3 text-[12px] font-medium transition hover:bg-white ${
+                pathname === "/logs"
+                  ? "bg-[#F8EDE4] font-bold text-[var(--foreground)]"
+                  : "text-[var(--foreground-secondary)]"
+              }`}
+            >
+              <Activity size={16} className="text-[var(--foreground-muted)]" />
+              Activity log
+            </Link>
+          </section>
         </nav>
 
-        {/* Footer */}
-        <div className="border-t border-[var(--border)] p-4">
+        {/* Account footer */}
+        <div className="border-t border-[var(--border)] p-5">
           <Link
             href="/settings"
             onClick={onClose}
             aria-current={pathname === "/settings" ? "page" : undefined}
-            className="flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-semibold text-[var(--foreground-secondary)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+            className="group flex items-center gap-3 rounded-lg px-2 py-3 text-xs font-semibold text-[var(--foreground-secondary)] transition hover:bg-white hover:text-[var(--foreground)]"
           >
-            <Settings2 size={18} />
+            <Settings2 size={17} />
             Settings
             <ArrowUpRight
               size={14}
-              className="ml-auto text-[var(--foreground-muted)]"
+              className="ml-auto text-[var(--foreground-muted)] transition group-hover:text-[var(--accent)]"
             />
           </Link>
 
-          <div className="mt-3 flex items-center gap-3 rounded-xl bg-[var(--background)] p-3">
+          <div className="mt-3 flex items-center gap-3 rounded-xl bg-[#F0EEE8] p-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#252622] font-display text-sm font-semibold text-white">
               P
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-bold">
-                Your workspace
-              </p>
-              <p className="text-[10px] text-[var(--foreground-muted)]">
+              <p className="truncate text-[11px] font-bold">Your workspace</p>
+              <p className="text-[9px] text-[var(--foreground-muted)]">
                 Personal account
               </p>
             </div>
+            <ArrowUpRight size={13} className="text-[var(--foreground-muted)]" />
           </div>
         </div>
       </motion.aside>

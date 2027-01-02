@@ -1,7 +1,8 @@
 
 "use client";
 
-import { Menu, Search, Command, Bell } from "lucide-react";
+import Link from "next/link";
+import { Menu, ArrowUpRight, ChevronRight } from "lucide-react";
 import { ZeraMark } from "@/components/brand/zera-mark";
 
 type TopbarProps = {
@@ -16,62 +17,52 @@ export function Topbar({
   description,
 }: TopbarProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 px-5 backdrop-blur-xl sm:px-8 lg:px-10">
+    <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-[var(--border)] bg-[#F5F2EC]/95 px-5 backdrop-blur-xl sm:px-8 lg:px-10">
+
+      {/* Page context */}
       <div className="flex min-w-0 items-center gap-4">
         <button
           onClick={onMenuClick}
           aria-label="Open navigation"
-          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--foreground)] transition hover:border-[var(--border-strong)] lg:hidden"
+          className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--foreground)] transition hover:border-[var(--border-strong)] lg:hidden"
         >
-          <Menu size={19} />
+          <Menu size={18} />
         </button>
 
         <div className="min-w-0">
-          <p className="truncate font-display text-[15px] font-semibold tracking-tight">
-            {title}
-          </p>
-          <p className="hidden truncate text-[11px] text-[var(--foreground-muted)] sm:block">
+          <div className="mb-1 flex items-center gap-2 text-[9px] font-bold tracking-[1.5px] text-[var(--foreground-muted)]">
+            <span>YOUR SPACE</span>
+            <ChevronRight size={11} />
+            <span className="text-[var(--accent-hover)]">{title.toUpperCase()}</span>
+          </div>
+
+          <p className="truncate text-[11px] text-[var(--foreground-secondary)]">
             {description}
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 sm:gap-4">
-        <div
-          aria-label="Workspace search, coming soon"
-          className="hidden items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--foreground-muted)] sm:flex"
-        >
-          <Search size={15} />
-          <span>Search workspace</span>
-          <span className="ml-3 flex items-center gap-1 rounded-md bg-[var(--background)] px-1.5 py-1 text-[10px]">
-            <Command size={10} /> K
-          </span>
+      {/* Agent entry */}
+      <Link
+        href="/tutor"
+        className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 transition hover:border-[#EFC3A6] hover:bg-white sm:px-4"
+      >
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)]">
+          <ZeraMark width={21} height={21} aria-hidden="true" />
         </div>
 
-        <div
-          aria-label="Notifications, coming soon"
-          className="relative rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--foreground-secondary)]"
-        >
-          <Bell size={17} />
+        <div className="hidden sm:block">
+          <p className="text-[11px] font-bold">Enter Zera</p>
+          <p className="text-[9px] text-[var(--foreground-muted)]">
+            Learning intelligence
+          </p>
         </div>
 
-        <div className="flex items-center gap-2.5 border-l border-[var(--border)] pl-3 sm:pl-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)]">
-            <ZeraMark
-              width={23}
-              height={23}
-              aria-hidden="true"
-            />
-          </div>
-
-          <div className="hidden flex-col sm:flex">
-            <span className="text-xs font-bold">Zera</span>
-            <span className="text-[10px] text-[var(--foreground-muted)]">
-              Learning intelligence
-            </span>
-          </div>
-        </div>
-      </div>
+        <ArrowUpRight
+          size={15}
+          className="text-[var(--foreground-muted)] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+        />
+      </Link>
     </header>
   );
 }
